@@ -12,7 +12,6 @@ import {
   Plus,
   Sun,
   Target,
-  UploadSimple,
 } from '@phosphor-icons/react';
 import {
   Fragment,
@@ -36,7 +35,7 @@ import {
   todayMs,
 } from '../lib/date';
 import { fuzzyMatch, highlightChunks } from '../lib/fuzzy';
-import { downloadIcs, parseIcs } from '../lib/ics';
+import { downloadIcs } from '../lib/ics';
 import { parseNlDate } from '../lib/nl-date';
 import { uid } from '../lib/uid';
 import { withViewTransition } from '../lib/view-transition';
@@ -44,7 +43,7 @@ import { useStore } from '../store/calendar';
 import { selectEventsInRange } from '../store/selectors';
 import type { CalEvent, ViewMode } from '../types';
 
-type Section = 'create' | 'navigate' | 'view' | 'theme' | 'export' | 'import' | 'history' | 'events' | 'jump' | 'help';
+type Section = 'create' | 'navigate' | 'view' | 'theme' | 'export' | 'history' | 'events' | 'jump' | 'help';
 
 const SECTION_LABEL: Record<Section, string> = {
   create: 'Create',
@@ -52,7 +51,6 @@ const SECTION_LABEL: Record<Section, string> = {
   view: 'View',
   theme: 'Theme',
   export: 'Export',
-  import: 'Import',
   history: 'History',
   jump: 'Jump to',
   events: 'Events',
@@ -289,16 +287,6 @@ export function CommandPalette() {
             `samsan-calendar-${view}-${fmt(cursor, 'yyyy-MM-dd')}.ics`,
           );
         },
-      },
-      {
-        kind: 'action',
-        id: 'import-ics',
-        label: 'Import events from .ics',
-        searchHaystack: 'import upload ics calendar file',
-        hint: 'import events from a calendar file',
-        icon: UploadSimple,
-        section: 'import',
-        run: () => importIcsFromFile(),
       },
       {
         kind: 'action',
